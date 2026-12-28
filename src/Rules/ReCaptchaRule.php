@@ -15,6 +15,10 @@ class ReCaptchaRule implements ValidationRule
 
     public function passes(string $attribute, mixed $value): bool
     {
+        if (! is_string($value)) {
+            return false;
+        }
+
         $service = app(ReCaptchaService::class);
 
         $attempt = new ReCaptchaAttempt(

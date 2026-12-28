@@ -94,4 +94,16 @@ class ReCaptchaVerifyTest extends TestCase
 
         $this->assertTrue($passed);
     }
+
+    public function test_the_validation_rule_fails_with_array_input(): void
+    {
+        $this->mockGoogleReCaptcha();
+
+        $validator = validator(
+            ['g-recaptcha-response' => ['x']],
+            ['g-recaptcha-response' => ['required', new ReCaptchaRule]],
+        );
+
+        $this->assertTrue($validator->fails());
+    }
 }
