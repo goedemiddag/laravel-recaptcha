@@ -1,6 +1,6 @@
 name: ReCaptcha package CI
 
-on: [ push ]
+on: [ push, pull_request ]
 
 jobs:
   static:
