@@ -5,12 +5,10 @@ namespace Goedemiddag\ReCaptcha\Tests;
 use Goedemiddag\ReCaptcha\Data\ReCaptchaAttempt;
 use Goedemiddag\ReCaptcha\Rules\ReCaptchaRule;
 use Goedemiddag\ReCaptcha\Services\ReCaptchaService;
-use PHPUnit\Framework\Attributes\Before;
 
 class ReCaptchaVerifyTest extends TestCase
 {
-    #[Before]
-    protected function setup(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
